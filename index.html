@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>System Error</title>
+  <style>
+    body {
+      background-color: black;
+      color: red;
+      font-family: monospace;
+      font-size: 20px;
+      text-align: center;
+      margin-top: 20%;
+    }
+
+    .warning {
+      animation: blink 0.3s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { color: red; }
+      50% { color: yellow; }
+    }
+
+    .bg-flash {
+      animation: flashBg 0.2s infinite;
+    }
+
+    @keyframes flashBg {
+      0%, 100% { background-color: black; }
+      50% { background-color: red; }
+    }
+  </style>
+</head>
+<body>
+  <div class="warning">⚠️ SYSTEM INFECTED ⚠️</div>
+  <div id="msg">Encrypting files...</div>
+
+  <audio id="errorSound" loop>
+    <source src="https://www.myinstants.com/media/sounds/windows-xp-error.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const messages = [
+      "Encrypting files...",
+      "Stealing passwords...",
+      "Uploading to darknet...",
+      "Deleting system32...",
+      "Succesfull hacking",
+      "Locked your device!"
+      
+    ];
+
+    let i = 0;
+    const msgDiv = document.getElementById("msg");
+    const audio = document.getElementById("errorSound");
+
+    setInterval(() => {
+      msgDiv.textContent = messages[i % messages.length];
+      i++;
+    }, 1500);
+
+    // Flashing background after a few seconds
+    setTimeout(() => {
+      document.body.classList.add("bg-flash");
+    }, 4000);
+
+    // Auto play error sound
+    setTimeout(() => {
+      audio.play();
+    }, 1000);
+
+    // Fake popups
+    function showPopup() {
+      alert("⚠️ WARNING: Virus detected! contact @vanthesecond404");
+    }
+
+    setInterval(showPopup, 5000);
+  </script>
+</body>
+</html>
